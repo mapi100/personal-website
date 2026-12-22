@@ -50,6 +50,7 @@ img { max-width: 100%; height: auto; }
 .reading-container article, .reading-container section { margin-top: 34px; }
 .reading-container ul { padding-left: 22px; margin: 0 0 14px; }
 .reading-container li + li { margin-top: 10px; }
+.github-link svg { width: 1em; height: 1em; margin-right: 0.35em; vertical-align: -0.125em; }
 .source-note a { text-decoration: underline; }
 .technologies, .source-note { font-size: 14px; color: #333; }
 .architecture { font-size: 14px; color: #333; }

@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ('index.html', 'about.html', 'projects.html', 'seminary-portal.html')
+PAGES = ('index.html', 'about.html', 'projects.html')
 
 class Page(HTMLParser):
     def __init__(self):
@@ -60,6 +60,6 @@ for path in (ROOT / 'documents').glob('*.pdf'):
     checks += 1
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 urls = [node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert urls == ['https://marcopenaibarra.com/', 'https://marcopenaibarra.com/about.html', 'https://marcopenaibarra.com/projects.html', 'https://marcopenaibarra.com/seminary-portal.html'], urls
-print(f'PASS {checks} local references/PDF checks; sitemap includes all four pages')
+assert urls == ['https://marcopenaibarra.com/', 'https://marcopenaibarra.com/about.html', 'https://marcopenaibarra.com/projects.html'], urls
+print(f'PASS {checks} local references/PDF checks; sitemap includes all three pages')
 print('External destination reachability requires a separate network check.')
